@@ -1,0 +1,10 @@
+table Repayment
+
+	column repayment_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: repayment_band
+
+	partition Repayment = m
+		mode: import
+		source = #table(type table [repayment_band=text], {{"No recorded delay"}, {"1 month late"}, {"2+ months late"}})

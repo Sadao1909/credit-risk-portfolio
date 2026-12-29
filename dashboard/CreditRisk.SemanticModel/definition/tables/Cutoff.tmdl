@@ -1,0 +1,11 @@
+table Cutoff
+
+	column cutoff
+		dataType: double
+		summarizeBy: none
+		sourceColumn: cutoff
+		formatString: 0%
+
+	partition Cutoff = m
+		mode: import
+		source = #table(type table [cutoff=number], {{0.08},{0.10},{0.12},{0.15},{0.20},{0.25},{0.30},{0.40},{0.50}})

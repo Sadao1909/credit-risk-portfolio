@@ -1,0 +1,91 @@
+{
+  "profile": {
+    "source_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+    "rows": 30000,
+    "columns": 25,
+    "unique_client_ids": 30000,
+    "duplicate_rows_ignoring_id": 35,
+    "nulls_by_column": {
+      "id": 0,
+      "limit_bal": 0,
+      "sex": 0,
+      "education": 0,
+      "marriage": 0,
+      "age": 0,
+      "pay_0": 0,
+      "pay_2": 0,
+      "pay_3": 0,
+      "pay_4": 0,
+      "pay_5": 0,
+      "pay_6": 0,
+      "bill_amt1": 0,
+      "bill_amt2": 0,
+      "bill_amt3": 0,
+      "bill_amt4": 0,
+      "bill_amt5": 0,
+      "bill_amt6": 0,
+      "pay_amt1": 0,
+      "pay_amt2": 0,
+      "pay_amt3": 0,
+      "pay_amt4": 0,
+      "pay_amt5": 0,
+      "pay_amt6": 0,
+      "defaulted": 0
+    },
+    "undocumented_education_codes": 345,
+    "undocumented_marriage_codes": 54,
+    "nonpositive_status_counts": {
+      "pay_0": {
+        "-2": 2759,
+        "-1": 5686,
+        "0": 14737
+      },
+      "pay_2": {
+        "-2": 3782,
+        "-1": 6050,
+        "0": 15730
+      },
+      "pay_3": {
+        "-2": 4085,
+        "-1": 5938,
+        "0": 15764
+      },
+      "pay_4": {
+        "-2": 4348,
+        "-1": 5687,
+        "0": 16455
+      },
+      "pay_5": {
+        "-2": 4546,
+        "-1": 5539,
+        "0": 16947
+      },
+      "pay_6": {
+        "-2": 4895,
+        "-1": 5740,
+        "0": 16286
+      }
+    },
+    "negative_bill_counts": {
+      "bill_amt1": 590,
+      "bill_amt2": 669,
+      "bill_amt3": 655,
+      "bill_amt4": 675,
+      "bill_amt5": 655,
+      "bill_amt6": 688
+    },
+    "age_range": [
+      21,
+      79
+    ],
+    "credit_limit_range_ntd": [
+      10000,
+      1000000
+    ]
+  },
+  "splits": {
+    "training": 18000,
+    "calibration": 4500,
+    "holdout": 7500
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "engine": "Google BigQuery (GoogleSQL)",
+  "maximum_bytes_billed": 134217728,
+  "grains": {
+    "raw_rows": 30000,
+    "raw_ids": 30000,
+    "clean_rows": 30000,
+    "holdout_rows": 7500,
+    "holdout_ids": 7500,
+    "invalid_holdout_rows": 0
+  },
+  "portfolio": {
+    "cells_by_key": 9,
+    "scanned_bytes": 1510102
+  },
+  "risk": {
+    "cells_by_key": 22,
+    "scanned_bytes": 1870102
+  },
+  "cutoffs": {
+    "cells_by_key": 90,
+    "scanned_bytes": 1870102
+  },
+  "benchmark": {
+    "full_projection": {
+      "dry_run_bytes": 6000000,
+      "scanned_bytes": 6000000,
+      "billed_bytes": 10485760,
+      "cache_hit": false,
+      "output_rows": 30000
+    },
+    "four_column_projection": {
+      "dry_run_bytes": 960000,
+      "scanned_bytes": 960000,
+      "billed_bytes": 10485760,
+      "cache_hit": false,
+      "output_rows": 30000
+    }
+  }
+}

@@ -1,0 +1,10 @@
+repayment_band,limit_band,accounts,defaults,credit_limit_ntd
+1 month late,100k to under 300k,1549,451,278020000
+1 month late,300k and above,516,144,198610000
+1 month late,Under 100k,1623,657,72130000
+2+ months late,100k to under 300k,1103,758,181480000
+2+ months late,300k and above,179,124,70490000
+2+ months late,Under 100k,1848,1295,83876000
+No recorded delay,100k to under 300k,10781,1315,1993650000
+No recorded delay,300k and above,4422,432,1747427680
+No recorded delay,Under 100k,7979,1460,398846000

@@ -1,0 +1,57 @@
+table Risk
+
+	measure 'Held-out accounts' = SUM(Risk[accounts])
+		formatString: #,0
+
+	measure 'Modeled loss proxy (NT$m)' = DIVIDE(SUM(Risk[expected_loss_ntd]), 1000000)
+		formatString: 0.00
+
+	measure 'Holdout PD' = DIVIDE(SUM(Risk[pd_sum]), [Held-out accounts])
+		formatString: 0.0%
+
+	measure 'Holdout default rate' = DIVIDE(SUM(Risk[defaults]), [Held-out accounts])
+		formatString: 0.0%
+
+	column repayment_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: repayment_band
+
+	column limit_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: limit_band
+
+	column risk_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_band
+
+	column accounts
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: accounts
+
+	column defaults
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: defaults
+
+	column credit_limit_ntd
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: credit_limit_ntd
+
+	column expected_loss_ntd
+		dataType: double
+		summarizeBy: none
+		sourceColumn: expected_loss_ntd
+
+	column pd_sum
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pd_sum
+
+	partition Risk = m
+		mode: import
+		source = let Source = Csv.Document(Binary.FromText("cmVwYXltZW50X2JhbmQsbGltaXRfYmFuZCxyaXNrX2JhbmQsYWNjb3VudHMsZGVmYXVsdHMsY3JlZGl0X2xpbWl0X250ZCxleHBlY3RlZF9sb3NzX250ZCxwZF9zdW0NCjEgbW9udGggbGF0ZSwxMDBrIHRvIHVuZGVyIDMwMGssMTAlIHRvIHVuZGVyIDI1JSwxMjQsMjAsMjM3NjAwMDAsMjAwNDY3OS4zMjIzNDcxMzQ0LDIzLjQ1OTIyMTQ5NDM2MjczNw0KMSBtb250aCBsYXRlLDEwMGsgdG8gdW5kZXIgMzAwaywyNSUgYW5kIGFib3ZlLDIyOSw4MCwzOTAxMDAwMCw2MjU0MzY1LjczOTM0NjUwMyw4My42OTI3NjE4MDQ3NDYzMQ0KMSBtb250aCBsYXRlLDEwMGsgdG8gdW5kZXIgMzAwayxCZWxvdyAxMCUsMTgsMywzNjUwMDAwLDExOTMzNy40Njk5NTQxOTAzMiwxLjM1MzYyMzcyNzA3NTYwMDQNCjEgbW9udGggbGF0ZSwzMDBrIGFuZCBhYm92ZSwxMCUgdG8gdW5kZXIgMjUlLDU3LDgsMjIwMTAwMDAsMTc3NjM4NC43ODIzMzI3MTYsMTAuMjI4NDAwMzY2MTYzNTE0DQoxIG1vbnRoIGxhdGUsMzAwayBhbmQgYWJvdmUsMjUlIGFuZCBhYm92ZSw1NywyOSwyMTc3MDAwMCwzMzYwMTU4Ljk2ODcyMDIwMywxOS41NzM3OTg0ODAwMjk5NTQNCjEgbW9udGggbGF0ZSwzMDBrIGFuZCBhYm92ZSxCZWxvdyAxMCUsNywyLDI3NzAwMDAsODczMDEuMzU5NDc1NzI2MjgsMC40ODM1MDU2MDk0NDMwNjEyDQoxIG1vbnRoIGxhdGUsVW5kZXIgMTAwaywxMCUgdG8gdW5kZXIgMjUlLDMzLDYsMTgzMDAwMCwxNDc3NjYuODg3NzU4MzY0NDYsNS45Nzk5MzI3NTE5Mzk2Mg0KMSBtb250aCBsYXRlLFVuZGVyIDEwMGssMjUlIGFuZCBhYm92ZSwzNjAsMTQyLDE2MjEwMDAwLDMxMzM5NDAuODU4Nzc3Mzk1LDE1Ni43NDY0MjE3MjA2ODQwNQ0KMSBtb250aCBsYXRlLFVuZGVyIDEwMGssQmVsb3cgMTAlLDYsMSwyNDAwMDAsNzE0My45NDkyMzIwNzU2MDM1LDAuNDIwOTc5MTg0NjI0MjA0Mg0KMisgbW9udGhzIGxhdGUsMTAwayB0byB1bmRlciAzMDBrLDEwJSB0byB1bmRlciAyNSUsMiwxLDI4MDAwMCwyOTMyNC44NTczODk0MTk5MywwLjQ2NjQyMTUwODk2OTM3MDUNCjIrIG1vbnRocyBsYXRlLDEwMGsgdG8gdW5kZXIgMzAwaywyNSUgYW5kIGFib3ZlLDI3NSwxODUsNDU3NjAwMDAsMTM4NTkxMDQuMDkxNDMwOTY0LDE4Ni4wMzcwMjc4ODU5MzQ2Ng0KMisgbW9udGhzIGxhdGUsMzAwayBhbmQgYWJvdmUsMjUlIGFuZCBhYm92ZSw0OSwzNiwxOTE0MDAwMCw1Nzc3NjYwLjg0MTEwNDg5MiwzMi44NDc4MDM4NTYxNjQxMw0KMisgbW9udGhzIGxhdGUsVW5kZXIgMTAwaywyNSUgYW5kIGFib3ZlLDQ3MCwzMzAsMjEzNzAwMDAsNjcwMDMyMS4zODUzMjc3NDgsMzI5LjUyODg2ODE3OTE0OTkNCk5vIHJlY29yZGVkIGRlbGF5LDEwMGsgdG8gdW5kZXIgMzAwaywxMCUgdG8gdW5kZXIgMjUlLDEyODMsMjEyLDIyNzk4MDAwMCwxNTI3NDcxNi42NzA2MzU1OSwxODkuNTExMzIyNDQ0MDk0NA0KTm8gcmVjb3JkZWQgZGVsYXksMTAwayB0byB1bmRlciAzMDBrLDI1JSBhbmQgYWJvdmUsMTM2LDMyLDIxNzYwMDAwLDMwODYzNDAuODAyODUyNTIzLDQzLjQ0ODAwNDExNjA3OTM0Ng0KTm8gcmVjb3JkZWQgZGVsYXksMTAwayB0byB1bmRlciAzMDBrLEJlbG93IDEwJSwxMjA3LDc5LDIzNjYyMDAwMCw3NTQwMDQ1LjE3MDE0NDUzNiw4Ny41MDQyMzQ3MTI5OTk4Mg0KTm8gcmVjb3JkZWQgZGVsYXksMzAwayBhbmQgYWJvdmUsMTAlIHRvIHVuZGVyIDI1JSwzNzIsNzUsMTQwNzA3NjgwLDk3OTc2MjcuNjQ3OTU4MjY0LDU3Ljc3NDgzMTE2MDA1NTQzDQpObyByZWNvcmRlZCBkZWxheSwzMDBrIGFuZCBhYm92ZSwyNSUgYW5kIGFib3ZlLDIxLDUsODMxMDAwMCwxMDQ3NjAwLjM3OTc0MDU1NjEsNS45MDc1MzYzNDU2MTU2MDENCk5vIHJlY29yZGVkIGRlbGF5LDMwMGsgYW5kIGFib3ZlLEJlbG93IDEwJSw3NTAsNDEsMzAxMzEwMDAwLDc0NTk2MjMuNDcwNTc4MjYzLDQxLjkyODIyOTk2MTk2NjUzDQpObyByZWNvcmRlZCBkZWxheSxVbmRlciAxMDBrLDEwJSB0byB1bmRlciAyNSUsMTUxMywyNDIsNzQ0NDAwMDAsNTA4MDI5MS45NDgzMzYxODcsMjM3Ljc2NDAwNDczOTI0NDAzDQpObyByZWNvcmRlZCBkZWxheSxVbmRlciAxMDBrLDI1JSBhbmQgYWJvdmUsMjk2LDEwMywxMTY0MDAwMCwxODEzMDkxLjI3OTI3NTQ1MjUsMTAzLjEyNjMwMjIyNTk4NTIzDQpObyByZWNvcmRlZCBkZWxheSxVbmRlciAxMDBrLEJlbG93IDEwJSwyMzUsMjcsMTY2ODAwMDAsNjI1NzcyLjQ5NzI2MzcwNTgsMTkuMzc4MzUyNjg2MDQxMzY3DQo=", BinaryEncoding.Base64), [Delimiter=",", Encoding=65001]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers, {{"repayment_band", type text}, {"limit_band", type text}, {"risk_band", type text}, {"accounts", Int64.Type}, {"defaults", Int64.Type}, {"credit_limit_ntd", Int64.Type}, {"expected_loss_ntd", type number}, {"pd_sum", type number}}, "en-US") in Typed

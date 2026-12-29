@@ -1,0 +1,23 @@
+relationship 8d5ad06a-2395-5f90-a995-977ea59aef60
+	fromColumn: Portfolio.repayment_band
+	toColumn: Repayment.repayment_band
+
+relationship b9194f41-c5bc-5529-853c-a431b323806c
+	fromColumn: Portfolio.limit_band
+	toColumn: Credit.limit_band
+
+relationship 4fa289f8-c0bf-5f53-be93-41b216de1276
+	fromColumn: Risk.repayment_band
+	toColumn: Repayment.repayment_band
+
+relationship 6af425bc-cc98-5099-8369-af3137c19a74
+	fromColumn: Risk.limit_band
+	toColumn: Credit.limit_band
+
+relationship f6b10248-602c-5784-8371-ff07d5e44157
+	fromColumn: Policy.repayment_band
+	toColumn: Repayment.repayment_band
+
+relationship f50d815a-24c4-5c38-80fe-ddd626aad7db
+	fromColumn: Policy.limit_band
+	toColumn: Credit.limit_band

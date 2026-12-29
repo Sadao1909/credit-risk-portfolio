@@ -1,0 +1,23 @@
+{
+    "status":  "passed",
+    "engine":  "Power BI Desktop local Analysis Services",
+    "checks":  {
+                   "accounts":  30000,
+                   "defaults":  6636,
+                   "default_rate":  0.2212,
+                   "exposure_ntd_m":  5024.52968,
+                   "holdout":  7500,
+                   "holdout_default_rate":  0.2212,
+                   "holdout_pd":  0.21828821132818249,
+                   "loss_ntd_m":  94.9826003799824,
+                   "approval_20":  0.6817333333333333,
+                   "approval_default_20":  0.11539213768824565,
+                   "approval_loss_20_ntd_m":  42.401025505865242,
+                   "approval_25":  0.7476,
+                   "approval_default_25":  0.12787586944890317,
+                   "approval_loss_25_ntd_m":  49.950016033406179,
+                   "severe_accounts":  3130,
+                   "severe_defaults":  2177,
+                   "severe_rate":  0.6955271565495208
+               }
+}

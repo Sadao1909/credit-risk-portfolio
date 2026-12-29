@@ -1,0 +1,10 @@
+table Credit
+
+	column limit_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: limit_band
+
+	partition Credit = m
+		mode: import
+		source = #table(type table [limit_band=text], {{"Under 100k"}, {"100k to under 300k"}, {"300k and above"}})

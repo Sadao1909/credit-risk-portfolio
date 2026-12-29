@@ -1,0 +1,42 @@
+table Portfolio
+
+	measure 'Account count' = SUM(Portfolio[accounts])
+		formatString: #,0
+
+	measure 'Default count' = SUM(Portfolio[defaults])
+		formatString: #,0
+
+	measure 'Observed default rate' = DIVIDE([Default count], [Account count])
+		formatString: 0.0%
+
+	measure 'Credit limits (NT$m)' = DIVIDE(SUM(Portfolio[credit_limit_ntd]), 1000000)
+		formatString: 0.0
+
+	column repayment_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: repayment_band
+
+	column limit_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: limit_band
+
+	column accounts
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: accounts
+
+	column defaults
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: defaults
+
+	column credit_limit_ntd
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: credit_limit_ntd
+
+	partition Portfolio = m
+		mode: import
+		source = let Source = Csv.Document(Binary.FromText("cmVwYXltZW50X2JhbmQsbGltaXRfYmFuZCxhY2NvdW50cyxkZWZhdWx0cyxjcmVkaXRfbGltaXRfbnRkDQoxIG1vbnRoIGxhdGUsMTAwayB0byB1bmRlciAzMDBrLDE1NDksNDUxLDI3ODAyMDAwMA0KMSBtb250aCBsYXRlLDMwMGsgYW5kIGFib3ZlLDUxNiwxNDQsMTk4NjEwMDAwDQoxIG1vbnRoIGxhdGUsVW5kZXIgMTAwaywxNjIzLDY1Nyw3MjEzMDAwMA0KMisgbW9udGhzIGxhdGUsMTAwayB0byB1bmRlciAzMDBrLDExMDMsNzU4LDE4MTQ4MDAwMA0KMisgbW9udGhzIGxhdGUsMzAwayBhbmQgYWJvdmUsMTc5LDEyNCw3MDQ5MDAwMA0KMisgbW9udGhzIGxhdGUsVW5kZXIgMTAwaywxODQ4LDEyOTUsODM4NzYwMDANCk5vIHJlY29yZGVkIGRlbGF5LDEwMGsgdG8gdW5kZXIgMzAwaywxMDc4MSwxMzE1LDE5OTM2NTAwMDANCk5vIHJlY29yZGVkIGRlbGF5LDMwMGsgYW5kIGFib3ZlLDQ0MjIsNDMyLDE3NDc0Mjc2ODANCk5vIHJlY29yZGVkIGRlbGF5LFVuZGVyIDEwMGssNzk3OSwxNDYwLDM5ODg0NjAwMA0K", BinaryEncoding.Base64), [Delimiter=",", Encoding=65001]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers, {{"repayment_band", type text}, {"limit_band", type text}, {"accounts", Int64.Type}, {"defaults", Int64.Type}, {"credit_limit_ntd", Int64.Type}}, "en-US") in Typed
